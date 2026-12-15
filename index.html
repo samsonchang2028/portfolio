@@ -51,67 +51,148 @@
         <a class="label link" href="https://github.com/samsonchang2028">all code</a>
       </div>
       <div class="cards">
+
         <a class="card" href="https://github.com/dhvani427/ncaa-swimming-success-prediction">
-          <p class="card-name">from pool deck to d1</p>
-          <div class="card-art"><img src="assets/q4-beat-hs-best.png" alt="Bar chart of the share of college swimmers who beat their high-school best, by division and sex. Men: 73% in D1, 67% in D2, 60% in D3. Women: 61% in D1, 61% in D2, 52% in D3."></div>
-          <div class="card-body">
-            <h3>can high-school swim times predict college improvement?</h3>
-            <p>Team Data Divers, DATA 3301. A random forest explained about 19% of the variation in improvement for the 2021–2022 classes, so individual improvement stayed hard to predict.</p>
-            <ul class="tags"><li>Python</li><li>scikit-learn</li><li>regression</li></ul>
-            <span class="card-link">view code ↗</span>
+          <div class="card-inner">
+            <p class="card-name">from pool deck to d1</p>
+            <div class="card-art">
+              <svg viewBox="0 0 400 300" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Bars showing the share of college swimmers who beat their high-school best. Men: 73 percent in D1, 67 in D2, 60 in D3. Women: 61 in D1, 61 in D2, 52 in D3.">
+                <g class="z1">
+                  <path d="M70 38 V268"/>
+                  <path d="M215 50 V262" stroke-dasharray="3 7" opacity=".5"/>
+                  <text x="215" y="284" class="t" text-anchor="middle" stroke="none" fill="currentColor" opacity=".6">50%</text>
+                </g>
+                <g class="z2">
+                  <text x="14" y="94" class="t big" stroke="none" fill="currentColor">D1</text>
+                  <text x="14" y="174" class="t big" stroke="none" fill="currentColor">D2</text>
+                  <text x="14" y="254" class="t big" stroke="none" fill="currentColor">D3</text>
+                  <rect class="bx" style="--i:0" x="70" y="62" width="177" height="16" rx="2"/>
+                  <rect class="bx acc-f" style="--i:1" x="70" y="82" width="212" height="16" rx="2"/>
+                  <rect class="bx" style="--i:2" x="70" y="142" width="177" height="16" rx="2"/>
+                  <rect class="bx acc-f" style="--i:3" x="70" y="162" width="194" height="16" rx="2"/>
+                  <rect class="bx" style="--i:4" x="70" y="222" width="151" height="16" rx="2"/>
+                  <rect class="bx acc-f" style="--i:5" x="70" y="242" width="174" height="16" rx="2"/>
+                </g>
+                <g class="z3" stroke="none" fill="currentColor">
+                  <text x="254" y="75" class="t">61%</text><text x="289" y="95" class="t">73%</text>
+                  <text x="254" y="155" class="t">61%</text><text x="271" y="175" class="t">67%</text>
+                  <text x="228" y="235" class="t">52%</text><text x="251" y="255" class="t">60%</text>
+                </g>
+                <g class="z1" transform="translate(70 16)">
+                  <rect x="0" y="0" width="10" height="10" rx="2"/><text x="16" y="9" class="t sm" stroke="none" fill="currentColor">women</text>
+                  <rect x="80" y="0" width="10" height="10" rx="2" class="acc-f"/><text x="96" y="9" class="t sm" stroke="none" fill="currentColor">men</text>
+                </g>
+              </svg>
+            </div>
+            <div class="card-body">
+              <h3>can high-school swim times predict college improvement?</h3>
+              <p>Team Data Divers, DATA 3301. A random forest explained about 19% of the variation in improvement for the 2021–2022 classes, so individual improvement stayed hard to predict.</p>
+              <ul class="tags"><li>Python</li><li>scikit-learn</li><li>regression</li></ul>
+              <span class="card-link">view code ↗</span>
+            </div>
           </div>
         </a>
 
         <a class="card" href="https://github.com/samsonchang2028/MLB-Predictions-2026">
-          <p class="card-name">mlb moneyline pipeline</p>
-          <div class="card-art">
-            <svg viewBox="0 0 400 300" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="A baseball diamond above a rising line chart">
-              <path d="M200 30 L270 85 L200 140 L130 85 Z"/>
-              <circle cx="200" cy="85" r="6"/>
-              <path d="M60 255 L60 175 M60 255 L340 255"/>
-              <path d="M70 240 L130 215 L190 225 L250 190 L310 180"/>
-              <circle cx="130" cy="215" r="4"/><circle cx="190" cy="225" r="4"/><circle cx="250" cy="190" r="4"/><circle cx="310" cy="180" r="4" fill="#5f66c2" stroke="#5f66c2"/>
-            </svg>
-          </div>
-          <div class="card-body">
-            <h3>turning baseball and odds history into predictions</h3>
-            <p>Point-in-time features and walk-forward validation keep future data from leaking into predictions.</p>
-            <ul class="tags"><li>Python</li><li>DuckDB</li><li>scikit-learn</li></ul>
-            <span class="card-link">view code ↗</span>
+          <div class="card-inner">
+            <p class="card-name">mlb moneyline pipeline</p>
+            <div class="card-art">
+              <svg viewBox="0 0 400 300" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Walk-forward validation: three rows where the training window grows and each is tested on the next block of games.">
+                <g class="z1">
+                  <path d="M40 262 H350"/><path d="M342 255 L352 262 L342 269"/>
+                  <text x="40" y="288" class="t sm" stroke="none" fill="currentColor" opacity=".6">time →</text>
+                </g>
+                <g class="z2">
+                  <rect class="bx" style="--i:0" x="40" y="70" width="150" height="26" rx="3"/>
+                  <rect class="bx" style="--i:2" x="40" y="130" width="190" height="26" rx="3"/>
+                  <rect class="bx" style="--i:4" x="40" y="190" width="230" height="26" rx="3"/>
+                </g>
+                <g class="z3">
+                  <rect class="pp acc-f" style="--i:1" x="196" y="70" width="44" height="26" rx="3"/>
+                  <rect class="pp acc-f" style="--i:3" x="236" y="130" width="44" height="26" rx="3"/>
+                  <rect class="pp acc-f" style="--i:5" x="276" y="190" width="44" height="26" rx="3"/>
+                </g>
+                <g class="z1" transform="translate(40 18)">
+                  <rect x="0" y="0" width="10" height="10" rx="2"/><text x="16" y="9" class="t sm" stroke="none" fill="currentColor">train</text>
+                  <rect x="70" y="0" width="10" height="10" rx="2" class="acc-f"/><text x="86" y="9" class="t sm" stroke="none" fill="currentColor">test on next games</text>
+                </g>
+              </svg>
+            </div>
+            <div class="card-body">
+              <h3>turning baseball and odds history into predictions</h3>
+              <p>Point-in-time features and walk-forward validation keep future data from leaking into predictions.</p>
+              <ul class="tags"><li>Python</li><li>DuckDB</li><li>scikit-learn</li></ul>
+              <span class="card-link">view code ↗</span>
+            </div>
           </div>
         </a>
 
         <div class="card">
-          <p class="card-name">opticart</p>
-          <div class="card-art">
-            <svg viewBox="0 0 400 300" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="A shopping cart next to price bars for five stores">
-              <path d="M60 70 L95 70 L120 180 L260 180 L285 100 L105 100"/>
-              <circle cx="140" cy="210" r="10"/><circle cx="240" cy="210" r="10"/>
-              <path d="M310 230 L310 190 M335 230 L335 150 M360 230 L360 205 M285 230 L285 170 M260 230 L260 120" />
-              <path d="M250 230 L370 230"/>
-            </svg>
-          </div>
-          <div class="card-body">
-            <h3>comparing grocery prices across stores</h3>
-            <p>I built the data pipeline and API for a team app. It collected prices for more than 500 products across five stores.</p>
-            <ul class="tags"><li>Python</li><li>PostgreSQL</li><li>Playwright</li></ul>
+          <div class="card-inner">
+            <p class="card-name">opticart</p>
+            <div class="card-art">
+              <svg viewBox="0 0 400 300" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Price bars for five stores with the lowest price highlighted next to a shopping cart.">
+                <g class="z1"><path d="M30 250 H370"/></g>
+                <g class="z2">
+                  <rect class="by" style="--i:0" x="50" y="100" width="42" height="150" rx="2"/>
+                  <rect class="by" style="--i:1" x="116" y="125" width="42" height="125" rx="2"/>
+                  <rect class="by" style="--i:2" x="182" y="90" width="42" height="160" rx="2"/>
+                  <rect class="by acc-f" style="--i:3" x="248" y="155" width="42" height="95" rx="2"/>
+                  <rect class="by" style="--i:4" x="314" y="115" width="42" height="135" rx="2"/>
+                </g>
+                <g class="z3">
+                  <path class="ln" pathLength="1" style="--i:6" d="M30 155 H358" stroke-dasharray="4 7" opacity=".7"/>
+                </g>
+                <g class="z1" stroke="none" fill="currentColor">
+                  <text x="71" y="274" class="t" text-anchor="middle">A</text><text x="137" y="274" class="t" text-anchor="middle">B</text>
+                  <text x="203" y="274" class="t" text-anchor="middle">C</text><text x="269" y="274" class="t" text-anchor="middle">D</text>
+                  <text x="335" y="274" class="t" text-anchor="middle">E</text>
+                </g>
+                <g class="z3" transform="translate(40 24)">
+                  <path d="M0 0 H12 L22 34 H58 L66 10 H14"/><circle cx="28" cy="46" r="5"/><circle cx="52" cy="46" r="5"/>
+                </g>
+                <text x="364" y="159" class="t sm acc-t" stroke="none">low</text>
+              </svg>
+            </div>
+            <div class="card-body">
+              <h3>comparing grocery prices across stores</h3>
+              <p>I built the data pipeline and API for a team app. It collected prices for more than 500 products across five stores.</p>
+              <ul class="tags"><li>Python</li><li>PostgreSQL</li><li>Playwright</li></ul>
+            </div>
           </div>
         </div>
 
         <div class="card">
-          <p class="card-name">flow-based intrusion detection</p>
-          <div class="card-art">
-            <svg viewBox="0 0 400 300" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="A shield connected to a small network of nodes">
-              <path d="M200 40 L270 65 L270 140 Q270 190 200 225 Q130 190 130 140 L130 65 Z"/>
-              <path d="M175 130 L195 150 L230 105"/>
-              <circle cx="60" cy="90" r="8"/><circle cx="60" cy="190" r="8"/><circle cx="340" cy="90" r="8"/><circle cx="340" cy="190" r="8" fill="#5f66c2" stroke="#5f66c2"/>
-              <path d="M68 90 L130 100 M68 190 L135 160 M332 90 L270 100 M332 190 L265 160" stroke-dasharray="4 6"/>
-            </svg>
-          </div>
-          <div class="card-body">
-            <h3>spotting malicious network traffic</h3>
-            <p>A random forest classifier over flow records reached 99.6% recall on attack traffic in the project evaluation.</p>
-            <ul class="tags"><li>Python</li><li>scikit-learn</li><li>random forest</li></ul>
+          <div class="card-inner">
+            <p class="card-name">flow-based intrusion detection</p>
+            <div class="card-art">
+              <svg viewBox="0 0 400 300" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="A decision tree sorting network traffic; one path is flagged as an attack.">
+                <g class="z1">
+                  <path class="ln" pathLength="1" style="--i:0" d="M200 54 L130 110"/><path class="ln" pathLength="1" style="--i:0" d="M200 54 L270 110"/>
+                  <path class="ln" pathLength="1" style="--i:1" d="M130 110 L95 178"/><path class="ln" pathLength="1" style="--i:1" d="M130 110 L165 178"/>
+                  <path class="ln" pathLength="1" style="--i:1" d="M270 110 L235 178"/>
+                </g>
+                <g class="z2">
+                  <circle cx="200" cy="45" r="10"/><circle cx="130" cy="110" r="9"/><circle cx="270" cy="110" r="9" class="acc-s"/>
+                  <rect x="84" y="178" width="22" height="22" rx="3"/><rect x="154" y="178" width="22" height="22" rx="3"/><rect x="224" y="178" width="22" height="22" rx="3"/>
+                </g>
+                <g class="z3">
+                  <path class="ln acc-s" pathLength="1" style="--i:3;stroke-width:3.4" d="M200 54 L270 110 L305 178"/>
+                  <rect class="pp acc-f" style="--i:5" x="294" y="178" width="22" height="22" rx="3"/>
+                  <text x="305" y="222" class="t sm acc-t" text-anchor="middle" stroke="none">attack</text>
+                </g>
+                <g class="z1" stroke="none" fill="currentColor">
+                  <circle class="pp" style="--i:6" cx="60" cy="256" r="6"/><circle class="pp" style="--i:7" cx="100" cy="256" r="6"/><circle class="pp acc-f" style="--i:8" cx="140" cy="256" r="6"/>
+                  <circle class="pp" style="--i:9" cx="180" cy="256" r="6"/><circle class="pp" style="--i:10" cx="220" cy="256" r="6"/><circle class="pp acc-f" style="--i:11" cx="260" cy="256" r="6"/>
+                  <circle class="pp" style="--i:12" cx="300" cy="256" r="6"/><circle class="pp" style="--i:13" cx="340" cy="256" r="6"/>
+                </g>
+              </svg>
+            </div>
+            <div class="card-body">
+              <h3>spotting malicious network traffic</h3>
+              <p>A random forest classifier over flow records reached 99.6% recall on attack traffic in the project evaluation.</p>
+              <ul class="tags"><li>Python</li><li>scikit-learn</li><li>random forest</li></ul>
+            </div>
           </div>
         </div>
       </div>
@@ -199,6 +280,25 @@
       entries.forEach(function (e) { nav.classList.toggle('is-visible', !e.isIntersecting); });
     }, {threshold: 0.15});
     io.observe(hero);
+
+    // Card tilt: the card leans toward the pointer and layers in the art drift by depth.
+    if (window.matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) {
+      document.querySelectorAll('.card').forEach(function (card) {
+        card.addEventListener('pointermove', function (ev) {
+          var r = card.getBoundingClientRect();
+          var px = (ev.clientX - r.left) / r.width - 0.5;
+          var py = (ev.clientY - r.top) / r.height - 0.5;
+          card.classList.add('is-hover');
+          card.style.setProperty('--ry', (px * 8).toFixed(2));
+          card.style.setProperty('--rx', (-py * 8).toFixed(2));
+        });
+        card.addEventListener('pointerleave', function () {
+          card.classList.remove('is-hover');
+          card.style.setProperty('--ry', 0);
+          card.style.setProperty('--rx', 0);
+        });
+      });
+    }
   </script>
 </body>
 </html>
