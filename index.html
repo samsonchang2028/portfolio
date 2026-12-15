@@ -195,7 +195,9 @@
     // Show the sticky nav once the hero has scrolled away.
     const nav = document.getElementById('nav');
     const hero = document.querySelector('.hero');
-    const io = new IntersectionObserver(([e]) => nav.classList.toggle('is-visible', !e.isIntersecting), {threshold: 0.15});
+    const io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { nav.classList.toggle('is-visible', !e.isIntersecting); });
+    }, {threshold: 0.15});
     io.observe(hero);
   </script>
 </body>
