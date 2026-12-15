@@ -3,154 +3,200 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Samson Chang</title>
+  <title>samson chang</title>
   <meta name="description" content="Samson Chang’s portfolio of data science, machine learning, and software projects at Cal Poly.">
+  <meta name="theme-color" content="#f7f5f0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@450;550;600&family=Outfit:wght@500;600&display=swap">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+  <a href="#work" class="sr-only">Skip to content</a>
 
-  <header class="site-header">
-    <div class="container">
-      <nav aria-label="Main">
-        <a class="site-title" href="#top">Samson Chang</a>
-        <a href="#projects">Projects</a>
-        <a href="#experience">Experience</a>
-        <a href="#skills">Skills</a>
-        <a href="#courses">Courses</a>
-        <a href="https://github.com/samsonchang2028">GitHub</a>
-        <a href="https://linkedin.com/in/samson-l-chang">LinkedIn</a>
+  <header class="nav" id="nav">
+    <div class="wrap nav-inner">
+      <a class="wordmark" href="#top">samson.chang</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#work">projects</a>
+        <a href="#experience">experience</a>
+        <a href="#about">about</a>
       </nav>
     </div>
   </header>
 
-  <main id="top" class="container">
-
-    <section class="intro" aria-label="About">
-      <div>
-        <p class="subtitle">Computer Science, Cal Poly San Luis Obispo</p>
-        <h1>Samson Chang</h1>
-        <p class="lead">I’m a computer science student and Division I swimmer at Cal Poly San Luis Obispo. I enjoy building data pipelines and using machine learning to explore questions in sports and other real-world settings.</p>
-        <p>Email: <a href="mailto:samsonchang2028@gmail.com">samsonchang2028@gmail.com</a></p>
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="label">computer science at cal poly, san luis obispo</p>
+        <h1 class="display">samson<br>chang</h1>
+        <p class="lead">i build data pipelines and machine learning systems, and swim division i for fun.</p>
       </div>
-      <img src="assets/placeholder-photo.svg" alt="Placeholder portrait for Samson Chang" width="180" height="180">
+      <div class="quads">
+        <a class="quad quad-primary" href="#work"><span class="quad-title">projects</span></a>
+        <a class="quad" href="#experience"><span class="quad-title">experience</span></a>
+        <a class="quad" href="#about"><span class="quad-title">about</span></a>
+        <div class="quad quad-contact" aria-label="contact">
+          <a class="mini" href="https://github.com/samsonchang2028"><span class="label">GitHub</span><span class="arrow" aria-hidden="true">↗</span></a>
+          <a class="mini" href="https://linkedin.com/in/samson-l-chang"><span class="label">LinkedIn</span><span class="arrow" aria-hidden="true">↗</span></a>
+          <a class="mini" href="mailto:samsonchang2028@gmail.com"><span class="label">Email</span><span class="arrow" aria-hidden="true">↗</span></a>
+          <a class="mini" href="https://github.com/dhvani427/ncaa-swimming-success-prediction"><span class="label">Team repo</span><span class="arrow" aria-hidden="true">↗</span></a>
+        </div>
+      </div>
     </section>
 
-    <!-- ================================ PROJECTS ================================ -->
-    <section id="projects" aria-labelledby="projects-heading">
-      <h2 id="projects-heading">Projects</h2>
+    <section id="work" class="wrap section" aria-labelledby="work-h">
+      <div class="section-head">
+        <h2 id="work-h" class="display">selected work</h2>
+        <a class="label link" href="https://github.com/samsonchang2028">all code</a>
+      </div>
+      <div class="cards">
+        <a class="card" href="https://github.com/dhvani427/ncaa-swimming-success-prediction">
+          <p class="card-name">from pool deck to d1</p>
+          <div class="card-art"><img src="assets/q4-beat-hs-best.png" alt="Bar chart of the share of college swimmers who beat their high-school best, by division and sex. Men: 73% in D1, 67% in D2, 60% in D3. Women: 61% in D1, 61% in D2, 52% in D3."></div>
+          <div class="card-body">
+            <h3>can high-school swim times predict college improvement?</h3>
+            <p>Team Data Divers, DATA 3301. A random forest explained about 19% of the variation in improvement for the 2021–2022 classes, so individual improvement stayed hard to predict.</p>
+            <ul class="tags"><li>Python</li><li>scikit-learn</li><li>regression</li></ul>
+            <span class="card-link">view code ↗</span>
+          </div>
+        </a>
 
-      <article class="highlight">
-        <img src="assets/q4-beat-hs-best.png" alt="Bar chart of the share of college swimmers who beat their high-school best, by division and sex. Men: 73% in D1, 67% in D2, 60% in D3. Women: 61% in D1, 61% in D2, 52% in D3.">
-        <div>
-          <span class="label">Highlight</span>
-          <h3>From Pool Deck to D1</h3>
-          <p>For Team Data Divers’ DATA 3301 project, I analyzed whether high school swimming data could predict how much swimmers improved in college. My random forest model explained about 19% of the variation in improvement on swimmers from the 2021–2022 graduating classes, showing that individual improvement remained difficult to predict.</p>
-          <ul class="tags"><li>Python</li><li>scikit-learn</li><li>regression</li></ul>
-          <div class="links">
-            <a href="https://github.com/dhvani427/ncaa-swimming-success-prediction">Code</a>
+        <a class="card" href="https://github.com/samsonchang2028/MLB-Predictions-2026">
+          <p class="card-name">mlb moneyline pipeline</p>
+          <div class="card-art">
+            <svg viewBox="0 0 400 300" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="A baseball diamond above a rising line chart">
+              <path d="M200 30 L270 85 L200 140 L130 85 Z"/>
+              <circle cx="200" cy="85" r="6"/>
+              <path d="M60 255 L60 175 M60 255 L340 255"/>
+              <path d="M70 240 L130 215 L190 225 L250 190 L310 180"/>
+              <circle cx="130" cy="215" r="4"/><circle cx="190" cy="225" r="4"/><circle cx="250" cy="190" r="4"/><circle cx="310" cy="180" r="4" fill="#5f66c2" stroke="#5f66c2"/>
+            </svg>
+          </div>
+          <div class="card-body">
+            <h3>turning baseball and odds history into predictions</h3>
+            <p>Point-in-time features and walk-forward validation keep future data from leaking into predictions.</p>
+            <ul class="tags"><li>Python</li><li>DuckDB</li><li>scikit-learn</li></ul>
+            <span class="card-link">view code ↗</span>
+          </div>
+        </a>
+
+        <div class="card">
+          <p class="card-name">opticart</p>
+          <div class="card-art">
+            <svg viewBox="0 0 400 300" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="A shopping cart next to price bars for five stores">
+              <path d="M60 70 L95 70 L120 180 L260 180 L285 100 L105 100"/>
+              <circle cx="140" cy="210" r="10"/><circle cx="240" cy="210" r="10"/>
+              <path d="M310 230 L310 190 M335 230 L335 150 M360 230 L360 205 M285 230 L285 170 M260 230 L260 120" />
+              <path d="M250 230 L370 230"/>
+            </svg>
+          </div>
+          <div class="card-body">
+            <h3>comparing grocery prices across stores</h3>
+            <p>I built the data pipeline and API for a team app. It collected prices for more than 500 products across five stores.</p>
+            <ul class="tags"><li>Python</li><li>PostgreSQL</li><li>Playwright</li></ul>
           </div>
         </div>
-      </article>
 
-      <h3>Other projects</h3>
-      <div class="grid">
-        <article class="project">
-          <img src="assets/thumbs/placeholder.svg" alt="Placeholder thumbnail for the MLB Moneyline Prediction Pipeline">
-          <h3>MLB Moneyline Prediction Pipeline</h3>
-          <p>I built a pipeline that turns historical baseball and odds data into model-ready datasets and predictions. It uses point-in-time features and walk-forward validation to reduce the risk of future data leaking into predictions.</p>
-          <ul class="tags"><li>Python</li><li>DuckDB</li><li>scikit-learn</li></ul>
-          <div class="spacer"></div>
-          <div class="links">
-            <a href="https://github.com/samsonchang2028/MLB-Predictions-2026">Code</a>
+        <div class="card">
+          <p class="card-name">flow-based intrusion detection</p>
+          <div class="card-art">
+            <svg viewBox="0 0 400 300" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="A shield connected to a small network of nodes">
+              <path d="M200 40 L270 65 L270 140 Q270 190 200 225 Q130 190 130 140 L130 65 Z"/>
+              <path d="M175 130 L195 150 L230 105"/>
+              <circle cx="60" cy="90" r="8"/><circle cx="60" cy="190" r="8"/><circle cx="340" cy="90" r="8"/><circle cx="340" cy="190" r="8" fill="#5f66c2" stroke="#5f66c2"/>
+              <path d="M68 90 L130 100 M68 190 L135 160 M332 90 L270 100 M332 190 L265 160" stroke-dasharray="4 6"/>
+            </svg>
           </div>
-        </article>
-        <article class="project">
-          <img src="assets/thumbs/placeholder.svg" alt="Placeholder thumbnail for the OptiCart Grocery Price Pipeline">
-          <h3>OptiCart Grocery Price Pipeline</h3>
-          <p>I built the data pipeline and API for a team application that helps shoppers compare grocery prices across stores. The pipeline collected prices for more than 500 products across five stores.</p>
-          <ul class="tags"><li>Python</li><li>PostgreSQL</li><li>Playwright</li></ul>
-        </article>
-        <article class="project">
-          <img src="assets/thumbs/placeholder.svg" alt="Placeholder thumbnail for Flow-Based Intrusion Detection">
-          <h3>Flow-Based Intrusion Detection</h3>
-          <p>I built a random forest classifier to identify malicious network traffic from flow records. It achieved 99.6% recall on attack traffic in the project evaluation.</p>
-          <ul class="tags"><li>Python</li><li>scikit-learn</li><li>random forest</li></ul>
-        </article>
-      </div>
-    </section>
-
-    <!-- =============================== EXPERIENCE =============================== -->
-    <section id="experience" aria-labelledby="experience-heading">
-      <h2 id="experience-heading">Work experience</h2>
-
-      <div class="entry">
-        <div class="when">Sep 2025 to Mar 2026</div>
-        <div>
-          <h3>AI Engineering Consultant</h3>
-          <div class="where">RFNR LLP, Remote</div>
-          <ul>
-            <li>Reduced feasibility-review time from 6–8 hours to approximately 5 minutes by building a RAG application over 50+ historical project documents</li>
-            <li>Architected an asynchronous dual-AWS Lambda backend to handle 45–60-second LLM inference beyond API Gateway’s 29-second timeout, delivering results via WebSockets</li>
-            <li>Integrated Supabase authentication, PostgreSQL-backed sessions, and unit-tested REST APIs; automated deployments with GitHub Actions CI/CD</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="entry">
-        <div class="when">Oct 2026 to present</div>
-        <div>
-          <h3>Software Contributor</h3>
-          <div class="where">Cal Poly Baja SAE, San Luis Obispo</div>
-          <ul>
-            <li>Contributed to PartSync, the team’s parts-management application, adding visual styling that distinguishes editable table columns and improves UI clarity (PR #170)</li>
-          </ul>
+          <div class="card-body">
+            <h3>spotting malicious network traffic</h3>
+            <p>A random forest classifier over flow records reached 99.6% recall on attack traffic in the project evaluation.</p>
+            <ul class="tags"><li>Python</li><li>scikit-learn</li><li>random forest</li></ul>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- ================================= SKILLS ================================= -->
-    <section id="skills" aria-labelledby="skills-heading">
-      <h2 id="skills-heading">Skills</h2>
-      <div class="skills">
-        <div>
-          <h3>Languages</h3>
+    <section id="experience" class="wrap section" aria-labelledby="exp-h">
+      <div class="section-head"><h2 id="exp-h" class="display">experience</h2></div>
+      <div class="rows">
+        <div class="row">
+          <p class="label">Sep 2025 – Mar 2026</p>
+          <div>
+            <h3>AI Engineering Consultant</h3>
+            <p class="where">RFNR LLP, remote</p>
+            <ul class="bul">
+              <li>Reduced feasibility-review time from 6–8 hours to approximately 5 minutes by building a RAG application over 50+ historical project documents.</li>
+              <li>Architected an asynchronous dual-AWS Lambda backend to handle 45–60-second LLM inference beyond API Gateway’s 29-second timeout, delivering results via WebSockets.</li>
+              <li>Integrated Supabase authentication, PostgreSQL-backed sessions, and unit-tested REST APIs; automated deployments with GitHub Actions CI/CD.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="row">
+          <p class="label">Oct 2026 – present</p>
+          <div>
+            <h3>Software Contributor</h3>
+            <p class="where">Cal Poly Baja SAE, San Luis Obispo</p>
+            <ul class="bul">
+              <li>Contributed to PartSync, the team’s parts-management application, adding visual styling that distinguishes editable table columns and improves UI clarity (PR #170).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="wrap section" aria-labelledby="about-h">
+      <div class="section-head"><h2 id="about-h" class="display">about</h2></div>
+      <div class="rows">
+        <div class="row">
+          <p class="label">Who</p>
+          <p>I’m a computer science student and Division I swimmer at Cal Poly San Luis Obispo. I enjoy building data pipelines and using machine learning to explore questions in sports and other real-world settings.</p>
+        </div>
+        <div class="row">
+          <p class="label">Languages</p>
           <ul class="tags"><li>Python</li><li>Java</li><li>TypeScript</li><li>Go</li><li>C</li><li>SQL</li><li>JavaScript</li></ul>
         </div>
-        <div>
-          <h3>Frameworks</h3>
+        <div class="row">
+          <p class="label">Frameworks</p>
           <ul class="tags"><li>FastAPI</li><li>Flask</li><li>React</li><li>Next.js</li><li>Node.js</li><li>scikit-learn</li></ul>
         </div>
-        <div>
-          <h3>Developer tools</h3>
-          <ul class="tags"><li>Git</li><li>Docker</li><li>Linux</li><li>GitHub Actions</li><li>AWS (Lambda, API Gateway, S3, DynamoDB, Bedrock)</li></ul>
+        <div class="row">
+          <p class="label">Tools</p>
+          <ul class="tags"><li>Git</li><li>Docker</li><li>Linux</li><li>GitHub Actions</li><li>AWS Lambda</li><li>S3</li><li>DynamoDB</li><li>Bedrock</li></ul>
         </div>
-        <div>
-          <h3>Databases and AI</h3>
+        <div class="row">
+          <p class="label">Data and AI</p>
           <ul class="tags"><li>PostgreSQL</li><li>Supabase</li><li>DuckDB</li><li>MCP</li><li>RAG</li><li>XGBoost</li><li>pandas</li><li>OpenRouter</li></ul>
         </div>
-        <div>
-          <h3>Modeling</h3>
+        <div class="row">
+          <p class="label">Modeling</p>
           <ul class="tags"><li>regression</li><li>random forests</li><li>cross-validation</li><li>walk-forward validation</li></ul>
+        </div>
+        <div class="row">
+          <p class="label">Course</p>
+          <p><strong>DATA 3301</strong>, Introduction to Data Science (Fall 2026): data wrangling, visualization, distance and text, regression, classification, model evaluation, clustering.</p>
         </div>
       </div>
     </section>
-
-    <!-- ================================= COURSES ================================ -->
-    <section id="courses" aria-labelledby="courses-heading">
-      <h2 id="courses-heading">Courses taken</h2>
-      <ul class="courses">
-        <li><span class="code">DATA 3301</span> Introduction to Data Science (Fall 2026)
-          <span class="what">Data wrangling, visualization, distance and text, regression, classification, model evaluation, clustering</span></li>
-      </ul>
-    </section>
-
   </main>
 
-  <footer class="site-footer">
-    <div class="container">
-      <p>Samson Chang, 2026</p>
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <nav aria-label="Elsewhere">
+        <a class="label link" href="https://github.com/samsonchang2028">GitHub</a>
+        <a class="label link" href="https://linkedin.com/in/samson-l-chang">LinkedIn</a>
+        <a class="label link" href="mailto:samsonchang2028@gmail.com">Email</a>
+      </nav>
+      <span>Samson Chang, 2026</span>
     </div>
   </footer>
 
+  <script>
+    // Show the sticky nav once the hero has scrolled away.
+    const nav = document.getElementById('nav');
+    const hero = document.querySelector('.hero');
+    const io = new IntersectionObserver(([e]) => nav.classList.toggle('is-visible', !e.isIntersecting), {threshold: 0.15});
+    io.observe(hero);
+  </script>
 </body>
 </html>
