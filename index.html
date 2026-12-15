@@ -30,7 +30,7 @@
       <div class="hero-copy">
         <p class="label">computer science at cal poly, san luis obispo</p>
         <h1 class="display">samson<br>chang</h1>
-        <p class="lead">i build data pipelines and machine learning systems, and swim division i for fun.</p>
+        <p class="lead">i build data and software systems that turn messy information into useful answers.</p>
       </div>
       <div class="quads">
         <a class="quad quad-primary" href="#work"><span class="quad-title">projects</span></a>
@@ -86,8 +86,8 @@
             </div>
             <div class="card-body">
               <h3>can high-school swim times predict college improvement?</h3>
-              <p>Team Data Divers, DATA 3301. A random forest explained about 19% of the variation in improvement for the 2021–2022 classes, so individual improvement stayed hard to predict.</p>
-              <ul class="tags"><li>Python</li><li>scikit-learn</li><li>regression</li></ul>
+              <p>Team Data Divers combined USA Swimming, NISCA, and SwimCloud records. I handled data collection and record linking, and led the college improvement analysis: a random forest explained about 19% of the variation on later classes.</p>
+              <ul class="tags"><li>Python</li><li>scikit-learn</li><li>data collection</li><li>regression</li></ul>
               <span class="card-link">view code ↗</span>
             </div>
           </div>
@@ -121,8 +121,8 @@
             </div>
             <div class="card-body">
               <h3>turning baseball and odds history into predictions</h3>
-              <p>Point-in-time features and walk-forward validation keep future data from leaking into predictions.</p>
-              <ul class="tags"><li>Python</li><li>DuckDB</li><li>scikit-learn</li></ul>
+              <p>I’m building a pipeline that brings together historical baseball and betting-odds data to predict game outcomes. It uses DuckDB, point-in-time features, and walk-forward validation to evaluate predictions without using information from the future.</p>
+              <ul class="tags"><li>Python</li><li>DuckDB</li><li>machine learning</li></ul>
               <span class="card-link">view code ↗</span>
             </div>
           </div>
@@ -167,42 +167,43 @@
             </div>
             <div class="card-body">
               <h3>comparing grocery prices across stores</h3>
-              <p>I built the data pipeline and API for a team app. It collected prices for more than 500 products across five stores.</p>
-              <ul class="tags"><li>Python</li><li>PostgreSQL</li><li>Playwright</li></ul>
+              <p>On a team building a grocery price comparison app, I worked on the data pipeline and API that brought prices together for shoppers. The pipeline collected data for more than 500 products across five stores and supported recurring price updates.</p>
+              <ul class="tags"><li>PostgreSQL</li><li>Playwright</li><li>data pipelines</li></ul>
             </div>
           </div>
         </div>
 
         <div class="card">
           <div class="card-inner">
-            <p class="card-name">flow-based intrusion detection</p>
+            <p class="card-name">nba data pipeline</p>
             <div class="card-art">
-              <svg viewBox="0 0 400 300" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="A decision tree sorting network traffic; one path is flagged as an attack.">
+              <svg viewBox="0 0 400 300" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="A basketball arcing into a hoop. Label: 6,602 games.">
                 <g class="z1">
-                  <path class="ln" pathLength="1" style="--i:0" d="M200 54 L130 110"/><path class="ln" pathLength="1" style="--i:0" d="M200 54 L270 110"/>
-                  <path class="ln" pathLength="1" style="--i:1" d="M130 110 L95 178"/><path class="ln" pathLength="1" style="--i:1" d="M130 110 L165 178"/>
-                  <path class="ln" pathLength="1" style="--i:1" d="M270 110 L235 178"/>
+                  <path d="M30 262 H370"/>
+                  <path d="M344 262 V112"/><path d="M332 44 V120" stroke-width="3.4"/>
+                  <path d="M332 100 H272"/>
                 </g>
                 <g class="z2">
-                  <circle cx="200" cy="45" r="10"/><circle cx="130" cy="110" r="9"/><circle cx="270" cy="110" r="9" class="acc-s"/>
-                  <rect x="84" y="178" width="22" height="22" rx="3"/><rect x="154" y="178" width="22" height="22" rx="3"/><rect x="224" y="178" width="22" height="22" rx="3"/>
+                  <g class="net">
+                    <path d="M276 102 L287 150 M292 102 L296 150 M308 102 L306 150 M324 102 L316 150" opacity=".85"/>
+                    <path d="M281 126 H319 M285 140 H315" opacity=".85"/>
+                  </g>
                 </g>
                 <g class="z3">
-                  <path class="ln acc-s" pathLength="1" style="--i:3;stroke-width:3.4" d="M200 54 L270 110 L305 178"/>
-                  <rect class="pp acc-f" style="--i:5" x="294" y="178" width="22" height="22" rx="3"/>
-                  <text x="305" y="222" class="t sm acc-t" text-anchor="middle" stroke="none">attack</text>
+                  <g class="nbx"><g class="nby"><g transform="translate(70 235)">
+                    <circle r="15" class="acc-s" fill="none"/>
+                    <path d="M-15 0 H15 M0 -15 V15 M-10 -11 Q0 0 -10 11 M10 -11 Q0 0 10 11" class="acc-s" stroke-width="1.6"/>
+                  </g></g></g>
                 </g>
                 <g class="z1" stroke="none" fill="currentColor">
-                  <circle class="pp" style="--i:6" cx="60" cy="256" r="6"/><circle class="pp" style="--i:7" cx="100" cy="256" r="6"/><circle class="pp acc-f" style="--i:8" cx="140" cy="256" r="6"/>
-                  <circle class="pp" style="--i:9" cx="180" cy="256" r="6"/><circle class="pp" style="--i:10" cx="220" cy="256" r="6"/><circle class="pp acc-f" style="--i:11" cx="260" cy="256" r="6"/>
-                  <circle class="pp" style="--i:12" cx="300" cy="256" r="6"/><circle class="pp" style="--i:13" cx="340" cy="256" r="6"/>
+                  <text x="200" y="288" class="t sm" text-anchor="middle" opacity=".7">6,602 games · 2021–26</text>
                 </g>
               </svg>
             </div>
             <div class="card-body">
-              <h3>spotting malicious network traffic</h3>
-              <p>A random forest classifier over flow records reached 99.6% recall on attack traffic in the project evaluation.</p>
-              <ul class="tags"><li>Python</li><li>scikit-learn</li><li>random forest</li></ul>
+              <h3>building an nba games and stats dataset</h3>
+              <p>I built a dataset of NBA games, player statistics, and team statistics for basketball analysis. The collection covers 6,602 games from the 2021–22 through 2025–26 seasons, alongside season-level advanced statistics.</p>
+              <ul class="tags"><li>Python</li><li>DuckDB</li><li>sports data</li></ul>
             </div>
           </div>
         </div>
@@ -242,7 +243,19 @@
       <div class="rows">
         <div class="row">
           <p class="label">Who</p>
-          <p>I’m a computer science student and Division I swimmer at Cal Poly San Luis Obispo. I enjoy building data pipelines and using machine learning to explore questions in sports and other real-world settings.</p>
+          <div>
+            <p>I’m Samson Chang, a computer science student at Cal Poly San Luis Obispo. I’m interested in building data and software systems that turn messy information into useful answers, from linking swimming records across sources to developing sports prediction pipelines.</p>
+            <p style="margin-top:1rem">I enjoy working through the full process: collecting and cleaning data, building models, and checking where their predictions work and where they fall short.</p>
+          </div>
+        </div>
+        <div class="row">
+          <p class="label">Featured project</p>
+          <div>
+            <h3>From Pool Deck to D1</h3>
+            <p class="where">Can high school swimming results predict what happens in college?</p>
+            <p>For our DATA 3301 project, Team Data Divers combined swimming records from USA Swimming, NISCA, and SwimCloud to investigate five questions about NCAA participation and performance.</p>
+            <p style="margin-top:1rem">I worked on the data collection and record linking, and led the analysis of collegiate improvement. Using 30,912 swimmer-event pairs from 8,560 swimmers, I compared regression models using grouped cross-validation and tested them on later graduating classes. The selected random forest explained about 19% of the variation in improvement on the test set. That is better than a mean baseline, but a reminder that individual improvement is difficult to predict.</p>
+          </div>
         </div>
         <div class="row">
           <p class="label">Languages</p>
