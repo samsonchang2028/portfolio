@@ -207,6 +207,38 @@
             </div>
           </div>
         </div>
+
+        <a class="card" href="mcpbench.html">
+          <div class="card-inner">
+            <p class="card-name">mcpbench</p>
+            <div class="card-art">
+              <svg viewBox="0 0 400 300" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Paired bars at 10, 100 and 1,000 tools. Showing every tool passes 9 of 9 tasks each time. Retrieval passes 9, then 3, then 2.">
+                <g class="z1"><path d="M30 250 H370"/></g>
+                <g class="z2">
+                  <rect class="by" style="--i:0" x="52" y="100" width="36" height="150" rx="2"/>
+                  <rect class="by acc-f" style="--i:1" x="94" y="100" width="36" height="150" rx="2"/>
+                  <rect class="by" style="--i:2" x="172" y="100" width="36" height="150" rx="2"/>
+                  <rect class="by acc-f" style="--i:3" x="214" y="200" width="36" height="50" rx="2"/>
+                  <rect class="by" style="--i:4" x="292" y="100" width="36" height="150" rx="2"/>
+                  <rect class="by acc-f" style="--i:5" x="334" y="217" width="36" height="33" rx="2"/>
+                </g>
+                <g class="z1" stroke="none" fill="currentColor">
+                  <text x="91" y="274" class="t" text-anchor="middle">10</text>
+                  <text x="211" y="274" class="t" text-anchor="middle">100</text>
+                  <text x="331" y="274" class="t" text-anchor="middle">1,000</text>
+                  <text x="30" y="40" class="t sm" opacity=".7">tools in catalog</text>
+                  <text x="30" y="68" class="t sm">full context</text>
+                  <text x="150" y="68" class="t sm acc-t">retrieval</text>
+                </g>
+              </svg>
+            </div>
+            <div class="card-body">
+              <h3>does tool retrieval hurt ai agents?</h3>
+              <p>I built a benchmark that gives an AI agent business tasks over an MCP server backed by PostgreSQL, then checks the database to see whether the work was done. Showing the agent every tool passed 27 of 27 tasks, but retrieval kept hiding the lookup steps a task never mentioned. Read the write-up.</p>
+              <ul class="tags"><li>Python</li><li>MCP</li><li>PostgreSQL</li><li>evaluation</li></ul>
+            </div>
+          </div>
+        </a>
       </div>
     </section>
 
