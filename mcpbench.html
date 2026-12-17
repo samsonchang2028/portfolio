@@ -51,9 +51,10 @@
 
       <h2 class="display" id="how-it-gets-graded">how it gets graded</h2>
       <p>If I ask an agent to create an invoice and it tells me it did, I want to see the invoice.</p>
-      <p>A successful tool call could still create an invoice for the wrong customer or with the wrong amount. Rather than using another model to judge the response, a separate Python evaluator checks the database.</p>
-      <p>For an invoice billing three hours at $175, the expected total is $525. The evaluator checks the resulting records, their state, and whether anything was modified that shouldn't have been.</p>
-      <p>The database is reset between attempts.</p>
+      <p>Each task has a private JSON fixture defining its expected outcome. For an invoice billing three hours of advisory consulting at $175, the evaluator expects exactly one new draft invoice with the correct customer, item, dates, and total of 52,500 cents.</p>
+      <p>After execution, a Python evaluator takes a snapshot of PostgreSQL and compares it against these expectations. Read-only tasks are graded against the exact record IDs returned and require the database to remain unchanged.</p>
+      <p>A task passes only if the database state, returned answer, execution budget, and authorization checks all pass.</p>
+      <p>The agent never sees the expected answers, and the database is reset between attempts.</p>
 
       <h2 class="display" id="finding-the-right-tools">finding the right tools</h2>
       <p>I compared four strategies:</p>
