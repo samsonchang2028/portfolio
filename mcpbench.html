@@ -200,6 +200,8 @@ ops_fetch_timesheet_approvals_summary</pre>
     function spy() {
       var cur = null;
       heads.forEach(function (h) { if (h.getBoundingClientRect().top < window.innerHeight * 0.35) cur = h.id; });
+      var art = document.querySelector('.article').getBoundingClientRect();
+      document.querySelector('.toc').classList.toggle('is-on', art.top < window.innerHeight * 0.4 && art.bottom > 200);
       links.forEach(function (a) { a.classList.toggle('is-active', a.getAttribute('href') === '#' + cur); });
     }
     window.addEventListener('scroll', spy, {passive: true});
