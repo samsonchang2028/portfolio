@@ -20,7 +20,6 @@
       <nav class="nav-links" aria-label="Primary">
         <a href="#work">projects</a>
         <a href="#experience">experience</a>
-        <a href="#about">about</a>
       </nav>
     </div>
   </header>
@@ -30,17 +29,22 @@
       <div class="hero-copy">
         <p class="label">computer science at cal poly, san luis obispo</p>
         <h1 class="display">samson<br>chang</h1>
-        <p class="lead">i build data and software systems that turn messy information into useful answers.</p>
       </div>
       <div class="quads">
         <a class="quad quad-primary" href="#work"><span class="quad-title">projects</span></a>
         <a class="quad" href="#experience"><span class="quad-title">experience</span></a>
-        <a class="quad" href="#about"><span class="quad-title">about</span></a>
+        <div class="quad quad-about">
+          <p class="label">bio</p>
+          <p class="about-bio">hi, i’m samson, a computer science student at cal poly.</p>
+          <p class="about-sub">i build data and software systems that turn messy information into useful answers.</p>
+          <p class="label">tech stack</p>
+          <p class="stack-list">Python · Java · TypeScript · Go · SQL · React · Node.js · PostgreSQL · DuckDB · Docker · Git · AWS</p>
+        </div>
         <div class="quad quad-contact" aria-label="contact">
           <a class="mini" href="https://github.com/samsonchang2028"><span class="label">GitHub</span><span class="arrow" aria-hidden="true">↗</span></a>
           <a class="mini" href="https://linkedin.com/in/samson-l-chang"><span class="label">LinkedIn</span><span class="arrow" aria-hidden="true">↗</span></a>
           <a class="mini" href="mailto:samsonchang2028@gmail.com"><span class="label">Email</span><span class="arrow" aria-hidden="true">↗</span></a>
-          <a class="mini" href="https://github.com/dhvani427/ncaa-swimming-success-prediction"><span class="label">Team repo</span><span class="arrow" aria-hidden="true">↗</span></a>
+          <a class="mini" href="https://x.com/samsonchang2028"><span class="label">X</span><span class="arrow" aria-hidden="true">↗</span></a>
         </div>
       </div>
     </section>
@@ -51,6 +55,38 @@
         <a class="label link" href="https://github.com/samsonchang2028">all code</a>
       </div>
       <div class="cards">
+        <a class="card" href="mcpbench.html">
+          <div class="card-inner">
+            <p class="card-name">mcpbench</p>
+            <div class="card-art">
+              <svg viewBox="0 0 400 300" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Paired bars at 10, 100 and 1,000 tools. Showing every tool passes 9 of 9 tasks each time. Retrieval passes 9, then 3, then 2.">
+                <g class="z1"><path d="M30 250 H370"/></g>
+                <g class="z2">
+                  <rect class="by" style="--i:0" x="52" y="100" width="36" height="150" rx="2"/>
+                  <rect class="by acc-f" style="--i:1" x="94" y="100" width="36" height="150" rx="2"/>
+                  <rect class="by" style="--i:2" x="172" y="100" width="36" height="150" rx="2"/>
+                  <rect class="by acc-f" style="--i:3" x="214" y="200" width="36" height="50" rx="2"/>
+                  <rect class="by" style="--i:4" x="292" y="100" width="36" height="150" rx="2"/>
+                  <rect class="by acc-f" style="--i:5" x="334" y="217" width="36" height="33" rx="2"/>
+                </g>
+                <g class="z1" stroke="none" fill="currentColor">
+                  <text x="91" y="274" class="t" text-anchor="middle">10</text>
+                  <text x="211" y="274" class="t" text-anchor="middle">100</text>
+                  <text x="331" y="274" class="t" text-anchor="middle">1,000</text>
+                  <text x="30" y="40" class="t sm" opacity=".7">tools in catalog</text>
+                  <text x="30" y="68" class="t sm">full context</text>
+                  <text x="150" y="68" class="t sm acc-t">retrieval</text>
+                </g>
+              </svg>
+            </div>
+            <div class="card-body">
+              <h3>does tool retrieval hurt ai agents?</h3>
+              <p>I built a benchmark that gives an AI agent business tasks over an MCP server backed by PostgreSQL, then checks the database to see whether the work was done. Showing the agent every tool passed 27 of 27 tasks, but retrieval kept hiding the lookup steps a task never mentioned. Read the write-up.</p>
+              <ul class="tags"><li>Python</li><li>MCP</li><li>PostgreSQL</li><li>evaluation</li></ul>
+            </div>
+          </div>
+        </a>
+
 
         <a class="card" href="https://github.com/dhvani427/ncaa-swimming-success-prediction">
           <div class="card-inner">
@@ -208,112 +244,18 @@
           </div>
         </div>
 
-        <a class="card" href="mcpbench.html">
-          <div class="card-inner">
-            <p class="card-name">mcpbench</p>
-            <div class="card-art">
-              <svg viewBox="0 0 400 300" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Paired bars at 10, 100 and 1,000 tools. Showing every tool passes 9 of 9 tasks each time. Retrieval passes 9, then 3, then 2.">
-                <g class="z1"><path d="M30 250 H370"/></g>
-                <g class="z2">
-                  <rect class="by" style="--i:0" x="52" y="100" width="36" height="150" rx="2"/>
-                  <rect class="by acc-f" style="--i:1" x="94" y="100" width="36" height="150" rx="2"/>
-                  <rect class="by" style="--i:2" x="172" y="100" width="36" height="150" rx="2"/>
-                  <rect class="by acc-f" style="--i:3" x="214" y="200" width="36" height="50" rx="2"/>
-                  <rect class="by" style="--i:4" x="292" y="100" width="36" height="150" rx="2"/>
-                  <rect class="by acc-f" style="--i:5" x="334" y="217" width="36" height="33" rx="2"/>
-                </g>
-                <g class="z1" stroke="none" fill="currentColor">
-                  <text x="91" y="274" class="t" text-anchor="middle">10</text>
-                  <text x="211" y="274" class="t" text-anchor="middle">100</text>
-                  <text x="331" y="274" class="t" text-anchor="middle">1,000</text>
-                  <text x="30" y="40" class="t sm" opacity=".7">tools in catalog</text>
-                  <text x="30" y="68" class="t sm">full context</text>
-                  <text x="150" y="68" class="t sm acc-t">retrieval</text>
-                </g>
-              </svg>
-            </div>
-            <div class="card-body">
-              <h3>does tool retrieval hurt ai agents?</h3>
-              <p>I built a benchmark that gives an AI agent business tasks over an MCP server backed by PostgreSQL, then checks the database to see whether the work was done. Showing the agent every tool passed 27 of 27 tasks, but retrieval kept hiding the lookup steps a task never mentioned. Read the write-up.</p>
-              <ul class="tags"><li>Python</li><li>MCP</li><li>PostgreSQL</li><li>evaluation</li></ul>
-            </div>
-          </div>
-        </a>
       </div>
     </section>
 
     <section id="experience" class="wrap section" aria-labelledby="exp-h">
       <div class="section-head"><h2 id="exp-h" class="display">experience</h2></div>
-      <div class="rows">
-        <div class="row">
-          <p class="label">Sep 2025 – Mar 2026</p>
-          <div>
-            <h3>AI Engineering Consultant</h3>
-            <p class="where">RFNR LLP, remote</p>
-            <ul class="bul">
-              <li>Reduced feasibility-review time from 6–8 hours to approximately 5 minutes by building a RAG application over 50+ historical project documents.</li>
-              <li>Architected an asynchronous dual-AWS Lambda backend to handle 45–60-second LLM inference beyond API Gateway’s 29-second timeout, delivering results via WebSockets.</li>
-              <li>Integrated Supabase authentication, PostgreSQL-backed sessions, and unit-tested REST APIs; automated deployments with GitHub Actions CI/CD.</li>
-            </ul>
-          </div>
-        </div>
-        <div class="row">
-          <p class="label">Oct 2026 – present</p>
-          <div>
-            <h3>Software Contributor</h3>
-            <p class="where">Cal Poly Baja SAE, San Luis Obispo</p>
-            <ul class="bul">
-              <li>Contributed to PartSync, the team’s parts-management application, adding visual styling that distinguishes editable table columns and improves UI clarity (PR #170).</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="about" class="wrap section" aria-labelledby="about-h">
-      <div class="section-head"><h2 id="about-h" class="display">about</h2></div>
-      <div class="rows">
-        <div class="row">
-          <p class="label">Who</p>
-          <div>
-            <p>I’m Samson Chang, a computer science student at Cal Poly San Luis Obispo. I’m interested in building data and software systems that turn messy information into useful answers, from linking swimming records across sources to developing sports prediction pipelines.</p>
-            <p style="margin-top:1rem">I enjoy working through the full process: collecting and cleaning data, building models, and checking where their predictions work and where they fall short.</p>
-          </div>
-        </div>
-        <div class="row">
-          <p class="label">Featured project</p>
-          <div>
-            <h3>From Pool Deck to D1</h3>
-            <p class="where">Can high school swimming results predict what happens in college?</p>
-            <p>For our DATA 3301 project, Team Data Divers combined swimming records from USA Swimming, NISCA, and SwimCloud to investigate five questions about NCAA participation and performance.</p>
-            <p style="margin-top:1rem">I worked on the data collection and record linking, and led the analysis of collegiate improvement. Using 30,912 swimmer-event pairs from 8,560 swimmers, I compared regression models using grouped cross-validation and tested them on later graduating classes. The selected random forest explained about 19% of the variation in improvement on the test set. That is better than a mean baseline, but a reminder that individual improvement is difficult to predict.</p>
-          </div>
-        </div>
-        <div class="row">
-          <p class="label">Languages</p>
-          <ul class="tags"><li>Python</li><li>Java</li><li>TypeScript</li><li>Go</li><li>C</li><li>SQL</li><li>JavaScript</li></ul>
-        </div>
-        <div class="row">
-          <p class="label">Frameworks</p>
-          <ul class="tags"><li>FastAPI</li><li>Flask</li><li>React</li><li>Next.js</li><li>Node.js</li><li>scikit-learn</li></ul>
-        </div>
-        <div class="row">
-          <p class="label">Tools</p>
-          <ul class="tags"><li>Git</li><li>Docker</li><li>Linux</li><li>GitHub Actions</li><li>AWS Lambda</li><li>S3</li><li>DynamoDB</li><li>Bedrock</li></ul>
-        </div>
-        <div class="row">
-          <p class="label">Data and AI</p>
-          <ul class="tags"><li>PostgreSQL</li><li>Supabase</li><li>DuckDB</li><li>MCP</li><li>RAG</li><li>XGBoost</li><li>pandas</li><li>OpenRouter</li></ul>
-        </div>
-        <div class="row">
-          <p class="label">Modeling</p>
-          <ul class="tags"><li>regression</li><li>random forests</li><li>cross-validation</li><li>walk-forward validation</li></ul>
-        </div>
-        <div class="row">
-          <p class="label">Course</p>
-          <p><strong>DATA 3301</strong>, Introduction to Data Science (Fall 2026): data wrangling, visualization, distance and text, regression, classification, model evaluation, clustering.</p>
-        </div>
-      </div>
+      <ul class="xp">
+        <li>
+          <span class="label">Sep 2025 – Mar 2026</span>
+          <span class="xp-role">AI Engineering Consultant<span class="xp-org">RFNR LLP, remote</span></span>
+          <span class="xp-desc">I built a RAG application over 50+ historical project documents that cut feasibility reviews from 6–8 hours to about 5 minutes. To handle slow LLM responses, I designed an asynchronous AWS Lambda backend that returns results over WebSockets, with Supabase authentication, PostgreSQL sessions, and automated deployments through GitHub Actions.</span>
+        </li>
+      </ul>
     </section>
   </main>
 
