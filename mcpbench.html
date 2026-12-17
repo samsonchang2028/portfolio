@@ -58,9 +58,8 @@
       <h2 class="display" id="finding-the-right-tools">finding the right tools</h2>
       <p>I compared four strategies:</p>
       <p><strong>Full context.</strong> Give the model every available tool and let it decide.</p>
-      <p><strong>Semantic top-k.</strong> Embed each tool's name, domain, description, and input field names using <code>all-MiniLM-L6-v2</code>. Rank the resulting 384-dimensional vectors against the task prompt using cosine similarity.</p>
-      <p><strong>Hybrid.</strong> Combine semantic retrieval with BM25, which ranks tools using lexical matches. Merge both rankings through equally weighted reciprocal rank fusion:</p>
-      <pre>score = 1/(60 + semantic_rank) + 1/(60 + BM25_rank)</pre>
+      <p><strong>Semantic top-k.</strong> Semantic search finds tools with similar meanings.</p>
+      <p><strong>Hybrid.</strong> BM25 looks for matching words. Hybrid retrieval combines both rankings to see whether they complement each other.</p>
       <p><strong>Hierarchical.</strong> Ask Gemma to select up to three relevant tool domains, then rank individual tools within those domains. Routing consumes one of the agent's eight available turns.</p>
       <p>All three retrieval strategies select tools once, before execution. The agent cannot discover additional tools halfway through a task.</p>
 
