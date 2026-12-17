@@ -28,101 +28,130 @@
     <header class="p-hero wrap">
       <p class="label">project</p>
       <h1 class="display">mcpbench</h1>
-      <p class="lead">What happens when a language model has a thousand tools to choose from?</p>
-      <p class="label stack">Go · Python · PostgreSQL · MCP · Gemma 4 · Information Retrieval</p>
-      <dl class="stats">
-        <div><dt>1,000</dt><dd>tools in the largest catalog</dd></div>
-        <div><dt>4</dt><dd>retrieval strategies</dd></div>
-        <div><dt>720</dt><dd>benchmark attempts across two campaigns</dd></div>
-        <div><dt>18/18</dt><dd>outcomes predicted on unseen tasks</dd></div>
-      </dl>
+      <p class="lead">Investigating tool retrieval for MCP agents at scale.</p>
+      <p class="label stack">Go · Python · PostgreSQL · Docker · MCP · Gemma 4</p>
     </header>
 
-    <aside class="toc" aria-label="On this page"><ul><li><a href="#the-problem">the problem</a></li><li><a href="#what-it-does">what it does</a></li><li><a href="#how-it-gets-graded">how it gets graded</a></li><li><a href="#the-four-strategies">the four strategies</a></li><li><a href="#when-my-own-setup-got-in-the-way">when my own setup got in the way</a></li><li><a href="#the-evaluation-that-lied">the evaluation that lied</a></li><li><a href="#where-retrieval-breaks">where retrieval breaks</a></li><li><a href="#fewer-tokens-more-time">fewer tokens, more time</a></li><li><a href="#can-i-predict-it-without-running-it">can i predict it without running it?</a></li><li><a href="#what-stuck-with-me">what stuck with me</a></li></ul></aside>
+    <aside class="toc" aria-label="On this page"><ul><li><a href="#the-problem">the problem</a></li><li><a href="#the-environment-it-acts-in">the environment it acts in</a></li><li><a href="#how-it-gets-graded">how it gets graded</a></li><li><a href="#finding-the-right-tools">finding the right tools</a></li><li><a href="#when-my-own-setup-got-in-the-way">when my own setup got in the way</a></li><li><a href="#the-evaluation-that-lied">the evaluation that lied</a></li><li><a href="#where-retrieval-breaks">where retrieval breaks</a></li><li><a href="#fewer-tokens-more-time">fewer tokens, more time</a></li><li><a href="#can-i-predict-it-without-running-it">can i predict it without running it?</a></li><li><a href="#what-stuck-with-me">what stuck with me</a></li></ul></aside>
     <article class="wrap article" id="story">
 
       <h2 class="display" id="the-problem">the problem</h2>
-      <p>I was using Bright Data's MCP server to scrape SwimCloud for a swimming analytics project. Around 250 scrapes took nearly an entire day. I didn't know where the bottleneck was, but it got me interested in how language models discover and select tools.</p>
-      <p>With ten tools, giving the model everything seems reasonable. With a thousand, does it still make sense? My intuition was that narrowing the catalog to the most relevant tools would make selection easier while reducing the context sent to the model. That led to the question behind this project:</p>
-      <blockquote>At different catalog sizes, which tool retrieval strategies are most effective, and what are their trade-offs?</blockquote>
+      <p>I was using Bright Data's MCP server to scrape SwimCloud for a swimming analytics project. Around 250 scrapes took nearly an entire day. I didn't know where the bottleneck was, but it got me curious about how models discover and select tools.</p>
+      <p>At the same time, I was looking into ELAS and its work with custom MCP integrations.</p>
+      <p>MCP servers expose functions that language models can call. With ten tools, giving the model everything seems reasonable. With a thousand, does it still make sense?</p>
+      <p>I figured narrowing the catalog to the most relevant tools would make selection easier while reducing context consumption.</p>
+      <p>I wanted to see if that actually held up at scale.</p>
 
-      <h2 class="display" id="what-it-does">what it does</h2>
-      <p>MCPBench compares four ways of exposing tools to a language model: full context, semantic top-k, hybrid, and hierarchical retrieval. The model gets a task in plain English, selects tools, generates arguments, and executes them through an MCP server. A separate evaluator decides whether the task was completed. The experiments vary the catalog between 10, 100, and 1,000 tools, and the number of retrieved tools between 3, 5, and 10.</p>
-      <pre class="flow">Task
-  → Tool retrieval
-  → Model and agent loop
-  → MCP server
-  → PostgreSQL
-  → Independent evaluator</pre>
-      <p>It runs against a synthetic billing system backed by PostgreSQL. A Go MCP server exposes customers, projects, timesheets, and invoices. The 1,000-tool catalog has around 110 billing tools and 890 tools from 15 other domains. Some billing tools are intentionally similar:</p>
-      <pre>billing_create_draft_invoice
-billing_create_invoice_draft
-billing_list_customers
-billing_list_active_customers</pre>
-      <p>The unrelated tools make the catalog bigger. The look-alikes make finding the right tool harder. As it turned out, the look-alikes mattered much more than the other 890 tools.</p>
+      <h2 class="display" id="the-environment-it-acts-in">the environment it acts in</h2>
+      <p>To test this, I built a synthetic billing system backed by PostgreSQL, with a Go MCP server exposing operations for customers, projects, timesheets, and invoices.</p>
+      <p>The environment let me change the number of available tools without changing the task itself or depending on external APIs.</p>
+      <p>The largest catalog contains around 110 billing tools and 890 tools from 15 other domains. Some are intentionally similar, like <code>billing_create_draft_invoice</code> and <code>billing_create_invoice_draft</code>.</p>
+      <p>Adding unrelated tools increases context consumption. Adding similar tools makes retrieval harder.</p>
+      <p>The experiment changes how the model accesses these tools, while the underlying billing environment stays the same.</p>
 
       <h2 class="display" id="how-it-gets-graded">how it gets graded</h2>
-      <p>If I ask an agent to create an invoice and it tells me it did, that doesn't mean much. I want to see the invoice. So instead of an LLM judge, MCPBench checks the database directly, including whether the agent changed anything it shouldn't have. The database is reset between attempts.</p>
-      <p class="pull">The model decides what to do. The database tells us whether it worked.</p>
+      <p>If I ask an agent to create an invoice and it tells me it did, I want to see the invoice.</p>
+      <p>A successful tool call could still create an invoice for the wrong customer or with the wrong amount. Rather than using another model to judge the response, a separate Python evaluator checks the database.</p>
+      <p>For an invoice billing three hours at $175, the expected total is $525. The evaluator checks the resulting records, their state, and whether anything was modified that shouldn't have been.</p>
+      <p>The database is reset between attempts.</p>
 
-      <h2 class="display" id="the-four-strategies">the four strategies</h2>
-      <p>Full context is the baseline: every tool definition goes to the model. The other three narrow the catalog once, before the model's first turn, using the original task prompt. The model cannot expand the retrieved catalog halfway through a task. That detail ends up explaining much of the experiment.</p>
-      <ul class="plain">
-        <li><strong>Semantic top-k.</strong> Tools and the task are embedded with all-MiniLM-L6-v2, and the top k by cosine similarity are shown.</li>
-        <li><strong>Hybrid.</strong> Cosine similarity plus BM25, merged with reciprocal rank fusion at equal weight. Nothing was tuned.</li>
-        <li><strong>Hierarchical.</strong> Gemma first picks up to three relevant tool domains, then cosine similarity ranks tools inside them.</li>
-      </ul>
+      <h2 class="display" id="finding-the-right-tools">finding the right tools</h2>
+      <p>I compared four strategies:</p>
+      <p><strong>Full context.</strong> Give the model every available tool and let it decide.</p>
+      <p><strong>Semantic top-k.</strong> Embed each tool's name, domain, description, and input field names using <code>all-MiniLM-L6-v2</code>. Rank the resulting 384-dimensional vectors against the task prompt using cosine similarity.</p>
+      <p><strong>Hybrid.</strong> Combine semantic retrieval with BM25, which ranks tools using lexical matches. Merge both rankings through equally weighted reciprocal rank fusion:</p>
+      <pre>score = 1/(60 + semantic_rank) + 1/(60 + BM25_rank)</pre>
+      <p><strong>Hierarchical.</strong> Ask Gemma to select up to three relevant tool domains, then rank individual tools within those domains. Routing consumes one of the agent's eight available turns.</p>
+      <p>All three retrieval strategies select tools once, before execution. The agent cannot discover additional tools halfway through a task.</p>
 
       <h2 class="display" id="when-my-own-setup-got-in-the-way">when my own setup got in the way</h2>
-      <p>I used Codex's /goal to delegate implementation and experiment runs. The first campaign produced 450 results, passed review, and 85 attempts ended in context overflow. An 8,192-token configuration from an earlier Qwen setup had carried over to a model with a 131,072-token window. The protocol treated overflow as an outcome, so the agent kept going. I was partly measuring a limit imposed by my own infrastructure.</p>
-      <p class="pull">The agent followed the protocol. The protocol didn't protect the question I was trying to answer.</p>
-      <p>I switched to Gemma 4 31B with a 262,144-token window. The next campaign ran 270 attempts without a single overflow. With full context, the model was processing about 68,000 input tokens on every call at 1,000 tools.</p>
+      <p>I used Codex's <code>/goal</code> to delegate much of the implementation and experiment execution, with separate implementation, review, and testing stages.</p>
+      <p>The first campaign produced 450 results and passed its review gates. But 85 attempts ended in context overflow. Every full-context attempt at 100 and 1,000 tools failed before reaching the model.</p>
+      <p>GPT-OSS-20B had a provider-reported context window of 131,072 tokens. An 8,192-token configuration had carried over from an earlier local Qwen setup. On top of that, the agent estimated tokens by counting serialized bytes.</p>
+      <p>The pilot had already exposed the problem. The protocol treated overflow as a valid outcome, so the agent continued.</p>
+      <p class="pull">The experiment was measuring a restriction imposed by my infrastructure rather than the model's ability to handle large catalogs.</p>
+      <p>I switched to Gemma 4 31B with a configured context window of 262,144 tokens. The next campaign ran without a single overflow.</p>
+      <table class="data">
+        <thead><tr><th>Experimental setting</th><th class="num">Value</th></tr></thead>
+        <tbody>
+          <tr><td>Catalog sizes</td><td class="num">10, 100, 1,000</td></tr>
+          <tr><td>Retrieval depths</td><td class="num">3, 5, 10</td></tr>
+          <tr><td>Configurations</td><td class="num">30</td></tr>
+          <tr><td>Tasks per configuration</td><td class="num">3</td></tr>
+          <tr><td>Repetitions</td><td class="num">3</td></tr>
+          <tr><td>Temperature</td><td class="num">0</td></tr>
+          <tr><td>Turn limit</td><td class="num">8</td></tr>
+          <tr class="tot"><td>Total attempts</td><td class="num">270</td></tr>
+        </tbody>
+      </table>
 
       <h2 class="display" id="the-evaluation-that-lied">the evaluation that lied</h2>
-      <p>The initial Gemma results were strangely consistent: full context scored 6/9 at every catalog size. The invoice task had changed from two hours at $125 to three hours at $175, so the expected total moved from $250 to $525. The evaluator was still checking for $250. All 90 invoice attempts were marked failures, including ones where the model had created the correct invoice.</p>
-      <p>Regrading the existing database records changed 19 verdicts, 18 of them to successes. Full context went from 18/27 to 27/27 without another model call.</p>
+      <p>The initial results were unusually consistent. Full context scored 6/9 at every catalog size, while most retrieval configurations scored 3/9.</p>
+      <p>I audited the evaluator.</p>
+      <p>The original invoice fixture billed two hours at $125. The new fixture billed three hours at $175.</p>
+      <p>The evaluator was still checking for $250 instead of $525.</p>
+      <p>All 90 invoice attempts had been marked as failures. The bug survived review and the entire live campaign.</p>
+      <p>Regrading the existing results changed 19 database verdicts, 18 of which became successes.</p>
 
       <figure class="fig" data-fig>
         <figcaption><span class="label">figure 1</span><strong>Same executions, different verdicts</strong><span>Full-context success rates before and after correcting the invoice evaluator.</span></figcaption>
         <div class="legend"><span><i class="sw b-old"></i>Original evaluation</span><span><i class="sw b-new"></i>Corrected evaluation</span></div>
         <svg viewBox="0 0 600 300" role="img" aria-label="Full-context success rate by catalog size. Original evaluation: 67 percent at 10, 100 and 1,000 tools. Corrected evaluation: 100 percent at all three."><path class="grid" d="M60 250 H580"/><text class="ax" x="50" y="254" text-anchor="end">0%</text><path class="grid" d="M60 202 H580"/><text class="ax" x="50" y="206" text-anchor="end">25%</text><path class="grid" d="M60 155 H580"/><text class="ax" x="50" y="159" text-anchor="end">50%</text><path class="grid" d="M60 108 H580"/><text class="ax" x="50" y="112" text-anchor="end">75%</text><path class="grid" d="M60 60 H580"/><text class="ax" x="50" y="64" text-anchor="end">100%</text><rect class="bar b-old" style="--i:0" x="126" y="123" width="60" height="127"/><text class="val" x="156" y="115" text-anchor="middle">6/9</text><rect class="bar b-new" style="--i:1" x="194" y="60" width="60" height="190"/><text class="val" x="224" y="52" text-anchor="middle">9/9</text><text class="ax" x="190" y="276" text-anchor="middle">10 tools</text><rect class="bar b-old" style="--i:2" x="276" y="123" width="60" height="127"/><text class="val" x="306" y="115" text-anchor="middle">6/9</text><rect class="bar b-new" style="--i:3" x="344" y="60" width="60" height="190"/><text class="val" x="374" y="52" text-anchor="middle">9/9</text><text class="ax" x="340" y="276" text-anchor="middle">100 tools</text><rect class="bar b-old" style="--i:4" x="426" y="123" width="60" height="127"/><text class="val" x="456" y="115" text-anchor="middle">6/9</text><rect class="bar b-new" style="--i:5" x="494" y="60" width="60" height="190"/><text class="val" x="524" y="52" text-anchor="middle">9/9</text><text class="ax" x="490" y="276" text-anchor="middle">1,000 tools</text></svg>
       </figure>
-      <p class="pull">The evaluator was deterministic. It was also wrong.</p>
+
+      <table class="data">
+        <thead><tr><th>Catalog</th><th class="num">Original full context</th><th class="num">Corrected</th></tr></thead>
+        <tbody>
+          <tr><td>10</td><td class="num">6/9</td><td class="num">9/9</td></tr>
+          <tr><td>100</td><td class="num">6/9</td><td class="num">9/9</td></tr>
+          <tr><td>1,000</td><td class="num">6/9</td><td class="num">9/9</td></tr>
+          <tr class="tot"><td>Total</td><td class="num">18/27</td><td class="num">27/27</td></tr>
+        </tbody>
+      </table>
+      <p>Not a single additional model call was needed.</p>
+      <p>I'd built a deterministic evaluator to avoid relying on another model's judgment. The evaluator was consistent. Its definition of correctness wasn't.</p>
 
       <h2 class="display" id="where-retrieval-breaks">where retrieval breaks</h2>
-      <p>Take this task from the 1,000-tool catalog:</p>
+      <p>Consider this task from the 1,000-tool catalog:</p>
       <blockquote>Find the IDs of billable timesheets dated 2026-11-06 on any project of the customer Juniper Lantern Studio.</blockquote>
-      <p>With hierarchical retrieval and k = 10, the agent received:</p>
+      <p>Hierarchical retrieval returned ten tools, including:</p>
       <pre>billing_get_timesheet
 billing_get_timesheet_entry
 billing_lookup_timesheet_periods_archived
-finance_describe_time_logs_recent
 billing_find_timesheet_periods_v2
-billing_list_timesheets
-finance_get_time_entries_recent
-billing_describe_project_notes_by_date
-finance_count_work_logs_legacy
-ops_fetch_timesheet_approvals_summary</pre>
-      <p>Most of these have something to do with timesheets. But before the agent can find the customer's timesheets, it has to resolve the customer name to an ID. It needs <code>billing_list_customers</code>, and that tool wasn't retrieved. Across the audit, similar-looking distractors filled 60–76% of the retrieved slots.</p>
-      <p class="pull">Retrieval ranked the destination higher than the steps needed to get there.</p>
+billing_list_timesheets</pre>
+      <p>These all seem relevant. But the agent first needs to resolve the customer's name to an ID using <code>billing_list_customers</code>.</p>
+      <p>That tool wasn't retrieved.</p>
+      <p>Semantic retrieval returned the same first nine candidates. Across the audit, look-alike tools occupied 60–76% of retrieved slots.</p>
+      <p>The retrieval algorithms were finding tools related to the request, but not necessarily the tools needed to execute it.</p>
+      <p class="pull">Relevance and necessity aren't the same thing.</p>
 
       <h2 class="display" id="fewer-tokens-more-time">fewer tokens, more time</h2>
-      <p>I expected retrieval to cut both context and execution time. It cut one. At 1,000 tools, corrected:</p>
+      <p>I expected retrieval to reduce context consumption and latency. It only did the former.</p>
+      <p>At 1,000 tools, the corrected results were:</p>
       <table class="data wide">
-        <thead><tr><th>Strategy</th><th class="num">Success</th><th class="num">Prompt tokens</th><th class="num">Wall time</th><th class="num">Cost</th></tr></thead>
+        <thead><tr><th>Strategy</th><th class="num">Success</th><th class="num">Tokens</th><th class="num">Time</th><th class="num">Cost</th></tr></thead>
         <tbody>
           <tr><td>Full context</td><td class="num">9/9</td><td class="num">202,925</td><td class="num">77.5s</td><td class="num">$0.041</td></tr>
-          <tr><td>Semantic top-k</td><td class="num">9/27</td><td class="num">11,769</td><td class="num">133s</td><td class="num">$0.003</td></tr>
+          <tr><td>Semantic</td><td class="num">9/27</td><td class="num">11,769</td><td class="num">133s</td><td class="num">$0.003</td></tr>
           <tr><td>Hybrid</td><td class="num">8/27</td><td class="num">15,101</td><td class="num">116s</td><td class="num">$0.0036</td></tr>
           <tr><td>Hierarchical</td><td class="num">9/27</td><td class="num">10,839</td><td class="num">117s</td><td class="num">$0.0028</td></tr>
         </tbody>
       </table>
-      <p class="note">Medians per attempt. Retrieval rows combine k = 3, 5, and 10.</p>
-      <p>Hierarchical retrieval used nearly 95% fewer prompt tokens, yet took about 51% longer. When retrieval excluded a necessary tool, the agent didn't recognize the task was impossible. It kept trying: a median of 8 model calls and 140s on failures, against 4 calls and 60s on successes.</p>
+      <p class="note">Tokens, latency, and cost are medians per attempt. Retrieval results pool all three k values. Success rates use planned attempts as the denominator.</p>
+      <p>Hierarchical retrieval consumed nearly 95% fewer prompt tokens but took 51% longer.</p>
+      <p>Looking at the execution traces explained why. Successful retrieval attempts took a median of four model calls and 60 seconds. Failed attempts took eight calls and 140 seconds.</p>
+      <p>Without a required tool, the agent continued trying to solve the task until it exhausted its turn budget.</p>
+      <p>A smaller context made inference cheaper, but it didn't necessarily make execution faster.</p>
 
       <h2 class="display" id="can-i-predict-it-without-running-it">can i predict it without running it?</h2>
-      <p>Every run that received the tools it needed passed. Every ranked retrieval failure on the read tasks was missing a required tool. So I wrote six new tasks and, before running anything, predicted which attempts would pass and which would fail from their required tools and the retrieval results.</p>
-      <p class="pull">18 out of 18 predictions were correct.</p>
+      <p>Across 90 configuration-and-task groups, none varied in outcome between repetitions. The 270 attempts represented just three distinct tasks per configuration.</p>
+      <p>Running more repetitions wasn't going to tell me much.</p>
+      <p>The audit found something more useful: every attempt that received the necessary tools passed, and every ranked retrieval failure on the read tasks lacked a required tool.</p>
+      <p>Could I predict task completion from tool exposure alone?</p>
+      <p>I took six new tasks, identified their required tools, and predicted the outcomes before running inference.</p>
+      <p>I then tested those predictions across 18 new live attempts.</p>
+      <p class="pull">18/18 predictions were correct, for $0.27.</p>
 
       <figure class="fig table-fig" data-fig>
         <figcaption><span class="label">figure 2</span><strong>Predicting execution without inference</strong><span>All 18 held-out attempts. Every prediction, made before the run, matched the result. Filter to see where retrieval failed.</span></figcaption>
@@ -146,11 +175,16 @@ ops_fetch_timesheet_approvals_summary</pre>
         </div>
         <p class="note">Failures were all <code>budget_exhausted</code>. The hierarchical router chose the needed domains every time. The misses came from ranking inside the domain.</p>
       </figure>
-      <p>The validation cost $0.27. It's six prompts on a small fixture with one repetition, so it doesn't prove tool exposure predicts every agentic task. Within this environment, though, retrieval coverage was an unusually strong predictor.</p>
+
+      <p>That doesn't mean tool exposure guarantees success generally. More complicated tasks could fail through reasoning, argument generation, or execution errors.</p>
+      <p>But in this environment, whether the agent received the right tools was enough to predict its performance on the tested tasks.</p>
 
       <h2 class="display" id="what-stuck-with-me">what stuck with me</h2>
-      <p>I went in thinking of retrieval as a way to reduce context. I hadn't considered enough that tools are capabilities, not just information. Missing a document in a RAG pipeline might still leave enough to answer. Missing a required tool removes the ability to finish the task.</p>
-      <p>Next I'd test letting the agent expand its tool catalog mid-task, and compare against an oracle that receives only the required tools. Full context was the most reliable strategy here, but it cost over 200,000 prompt tokens per attempt at the largest size. There is still a good reason to retrieve tools. The harder problem is making sure that what gets removed isn't something the agent needs.</p>
+      <p>I went into this project thinking about tool retrieval as context compression.</p>
+      <p>Unlike documents in a RAG pipeline, tools determine what an agent can actually do. Missing a relevant document might leave enough information to answer a question. Missing a required tool can make a task impossible.</p>
+      <p>Full context was reliable across my tested catalog sizes, but consumed over 200,000 prompt tokens per attempt at the largest size.</p>
+      <p>I'd like to test retrieval that expands during execution, allowing the agent to discover tools as new dependencies become apparent, rather than relying entirely on the initial prompt.</p>
+      <p>There is still a good reason to retrieve tools. The harder problem is deciding what can safely be left out.</p>
 
       <p class="end"><a class="label link" href="https://github.com/samsonchang2028/mcpbench">view the code on GitHub ↗</a> <a class="label link" href="index.html#work">← back to projects</a></p>
     </article>
