@@ -180,11 +180,10 @@ billing_list_timesheets</pre>
       <p>But in this environment, whether the agent received the right tools was enough to predict its performance on the tested tasks.</p>
 
       <h2 class="display" id="what-stuck-with-me">what stuck with me</h2>
-      <p>I went into this project thinking about tool retrieval as context compression.</p>
-      <p>Unlike documents in a RAG pipeline, tools determine what an agent can actually do. Missing a relevant document might leave enough information to answer a question. Missing a required tool can make a task impossible.</p>
-      <p>Full context was reliable across my tested catalog sizes, but consumed over 200,000 prompt tokens per attempt at the largest size.</p>
-      <p>I'd like to test retrieval that expands during execution, allowing the agent to discover tools as new dependencies become apparent, rather than relying entirely on the initial prompt.</p>
-      <p>There is still a good reason to retrieve tools. The harder problem is deciding what can safely be left out.</p>
+      <p><strong>Measure the entire execution, not just inference.</strong> I assumed reducing input tokens would make the agent faster. At 1,000 tools, hierarchical retrieval used 95% fewer tokens but took 51% longer. The model was making cheaper calls, but it was making more of them trying to complete tasks without the right tools.</p>
+      <p><strong>Retrieval needs to account for dependencies.</strong> All three retrieval strategies ranked tools against the original prompt. That worked for direct requests, but not when a task required a lookup that wasn't obvious from the wording. I'd be interested in testing retrieval at each step of execution rather than just at the beginning.</p>
+      <p><strong>Question consistent results.</strong> Seeing full context score exactly 6/9 across every catalog size initially seemed reassuring. It ended up being a grading bug. Auditing those results was probably more valuable than running another 270 experiments.</p>
+      <p><strong>Test more tasks, not more repetitions.</strong> None of the 90 task-and-configuration groups varied across repeats. Six new tasks gave me more insight into the limitations of retrieval than repeating the original three ever did.</p>
 
       <p class="end"><a class="label link" href="https://github.com/samsonchang2028/mcpbench">view the code on GitHub ↗</a> <a class="label link" href="index.html#work">← back to projects</a></p>
     </article>
